@@ -30,10 +30,10 @@ jobs:
         run: python fair_trading_scraper/FairTradingScraper.py
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          node-version: 22
+          cache: pnpm
+      - run: pnpm ci
+      - run: pnpm run build
       - name: Generate sitemap
         run: bash utils/build_sitemap.sh
       - name: Move sitemap file to dist
