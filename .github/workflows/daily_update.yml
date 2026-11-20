@@ -13,25 +13,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo content
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Restore cached Fair Trading data
         id: cache-fairtrading-data
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: fair_trading_scraper/fair_trading_cache/**
           key: ${{ runner.os }}-fairtrading-data
       - name: setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
       - run: pip install -r fair_trading_scraper/requirements.txt
       - name: run FairTradingScraper
         run: python fair_trading_scraper/FairTradingScraper.py
-      - uses: actions/setup-node@v4
+      - uses: pnpm/setup@v3
         with:
-          node-version: 22
-          cache: pnpm
+          runtime: node@22
+          cache: true
       - run: pnpm ci
       - run: pnpm run build
       - name: Generate sitemap
@@ -39,7 +39,7 @@ jobs:
       - name: Move sitemap file to dist
         run: mv sitemap.xml dist/sitemap.xml
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-artifact
           path: dist
@@ -58,15 +58,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-artifact
       - name: Set up Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

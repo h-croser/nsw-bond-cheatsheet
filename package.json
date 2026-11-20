@@ -18,6 +18,9 @@
     "rimraf": "~5.0.10"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "devEngines": {
+    "runtime": { "name": "node", "version": "^22.0.0", "onFail": "download" }
   }
 }
