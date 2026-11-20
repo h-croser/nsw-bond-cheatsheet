@@ -1,6 +1,7 @@
 {
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.6.0",
   "scripts": {
     "clean": "rimraf src/.observablehq/cache",
     "build": "rimraf dist && observable build",
@@ -9,12 +10,12 @@
     "observable": "observable"
   },
   "dependencies": {
-    "@observablehq/framework": "^1.9.0",
-    "d3-dsv": "^3.0.1",
-    "d3-time-format": "^4.1.0"
+    "@observablehq/framework": "~1.13.0",
+    "d3-dsv": "~3.0.2",
+    "d3-time-format": "~4.1.1"
   },
   "devDependencies": {
-    "rimraf": "^5.0.5"
+    "rimraf": "~5.0.10"
   },
   "engines": {
     "node": ">=18"
