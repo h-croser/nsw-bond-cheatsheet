@@ -22,8 +22,6 @@ This site was written for the purpose of:
 
 This site was written by Hamish Croser. Please reach out if you have suggestions or corrections.
 
-Contact email - [nswbondcheatsheet@gmail.com](mailto:nswbondcheatsheet@gmail.com)
-<br>
 Github - <https://github.com/h-croser>
 
 <br>
