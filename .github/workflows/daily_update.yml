@@ -41,7 +41,12 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: build-artifact
+          path: dist
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
           path: dist
 
   deploy:
@@ -57,16 +62,6 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - name: Download build artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: build-artifact
-      - name: Set up Pages
-        uses: actions/configure-pages@v6
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
